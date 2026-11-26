@@ -1,0 +1,120 @@
+* { box-sizing: border-box; }
+
+:root {
+  --orange: #ff5a1f;
+  --orange-dark: #d94310;
+  --ink: #17150f;
+  --cream: #f6f3ec;
+  --line: #ded9cf;
+}
+
+.app { min-height: 100vh; background: #fbfaf7; color: var(--ink); }
+.header { height: 78px; background: rgba(251,250,247,.96); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(12px); }
+.header-inner { max-width: 1180px; height: 100%; margin: auto; display: flex; align-items: center; padding: 0 24px; }
+.brand { color: var(--ink); text-decoration: none; font-size: 24px; font-weight: 900; letter-spacing: 5px; }
+.brand span { color: var(--orange); }
+.nav { display: flex; gap: 34px; margin-left: 78px; }
+.nav a { color: #69665f; text-decoration: none; font-size: 14px; font-weight: 700; height: 78px; display: flex; align-items: center; position: relative; }
+.nav a.active { color: var(--ink); }
+.nav a.active::after { content: ""; position: absolute; height: 3px; left: 0; right: 0; bottom: 0; background: var(--orange); }
+.header-actions { margin-left: auto; display: flex; align-items: center; gap: 20px; }
+.language { border: 0; background: transparent; display: flex; gap: 5px; cursor: pointer; color: #aaa59b; font-size: 12px; }
+.language b { color: var(--ink); }
+.search { width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; background: transparent; display: grid; place-items: center; cursor: pointer; color: var(--ink); }
+.menu-button { display: none; border: 0; background: transparent; }
+
+.breaking { background: var(--ink); color: white; }
+.breaking-inner { max-width: 1180px; height: 43px; margin: auto; padding: 0 24px; display: flex; align-items: center; }
+.breaking-inner > span { background: var(--orange); padding: 5px 9px 4px; font-size: 10px; font-weight: 900; letter-spacing: 1px; }
+.breaking-inner p { margin: 0 0 0 16px; font-size: 12px; }
+.breaking-inner time { margin-left: auto; color: #aaa79f; font-size: 11px; }
+
+.hero-section { max-width: 1180px; margin: 28px auto 0; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(260px, .85fr); gap: 18px; }
+.lead-story { height: 440px; position: relative; overflow: hidden; background: #ddd; }
+.lead-story img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.lead-story:hover img { transform: scale(1.025); }
+.lead-story::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,18,13,.78) 0%, rgba(20,18,13,.12) 75%), linear-gradient(0deg, rgba(20,18,13,.38), transparent 55%); }
+.lead-overlay { position: absolute; z-index: 2; left: 42px; bottom: 38px; width: 68%; color: white; }
+.category { display: inline-block; background: var(--orange); padding: 7px 10px 6px; text-transform: uppercase; font-size: 10px; letter-spacing: 1.2px; font-weight: 900; }
+.lead-overlay h1 { max-width: 610px; margin: 16px 0 18px; color: white; font-family: Georgia, serif; font-size: 43px; line-height: 1.05; letter-spacing: -1.5px; }
+.story-meta { display: flex; align-items: center; gap: 16px; font-size: 11px; color: #ddd; }
+.live-dot { color: white; font-weight: 900; letter-spacing: 1px; }
+.live-dot::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); margin-right: 7px; box-shadow: 0 0 0 4px rgba(255,90,31,.18); }
+
+.weather-card { background: var(--orange); color: white; min-height: 440px; padding: 32px 28px 24px; display: flex; flex-direction: column; }
+.weather-top { display: flex; align-items: flex-start; justify-content: space-between; }
+.weather-top div { display: flex; flex-direction: column; }
+.weather-top span { font-size: 13px; font-weight: 700; }
+.weather-top strong { font-family: Georgia, serif; font-size: 72px; line-height: 1.05; font-weight: 400; margin-top: 8px; }
+.weather-card > p { font-size: 14px; margin: 4px 0 26px; }
+.forecast { border-top: 1px solid rgba(255,255,255,.38); border-bottom: 1px solid rgba(255,255,255,.38); display: grid; grid-template-columns: repeat(4, 1fr); padding: 17px 0; }
+.forecast div { display: flex; flex-direction: column; align-items: center; gap: 8px; border-right: 1px solid rgba(255,255,255,.25); }
+.forecast div:last-child { border: 0; }
+.forecast span { font-size: 11px; }
+.forecast b { font-size: 13px; }
+.weather-card button { margin-top: auto; border: 0; background: transparent; color: white; display: flex; align-items: center; justify-content: space-between; padding: 14px 0 0; font-weight: 800; font-size: 12px; cursor: pointer; }
+
+.content-grid { max-width: 1180px; margin: 50px auto 70px; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(260px, .85fr); gap: 18px; }
+.section-heading { height: 52px; display: flex; align-items: flex-start; justify-content: space-between; border-top: 3px solid var(--ink); }
+.section-heading h2 { font-family: Georgia, serif; font-size: 25px; margin: 13px 0 0; }
+.section-heading a, .news-meta a { color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; }
+.section-heading a { margin-top: 18px; }
+.news-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.news-card { min-width: 0; }
+.news-image { height: 220px; position: relative; overflow: hidden; }
+.news-image img { width: 100%; height: 100%; object-fit: cover; }
+.news-image span { position: absolute; left: 12px; bottom: 12px; background: white; padding: 6px 8px 5px; color: var(--ink); font-size: 9px; font-weight: 900; text-transform: uppercase; }
+.news-card h3 { font-family: Georgia, serif; font-size: 21px; line-height: 1.25; margin: 14px 0 16px; min-height: 52px; }
+.news-meta { border-top: 1px solid var(--line); padding-top: 12px; display: flex; align-items: center; justify-content: space-between; color: #918d84; font-size: 10px; }
+
+.side-column { display: flex; flex-direction: column; gap: 18px; }
+.topics { background: var(--cream); padding: 22px 24px 12px; }
+.topics h3 { font-family: Georgia, serif; font-size: 21px; margin: 0 0 10px; }
+.topics a { height: 48px; color: var(--ink); text-decoration: none; display: flex; align-items: center; border-top: 1px solid var(--line); }
+.topics a span { color: var(--orange); font-size: 10px; margin-right: 14px; }
+.topics a b { font-family: Georgia, serif; font-size: 14px; }
+.topics a .icon { margin-left: auto; }
+.market-card { background: var(--ink); color: white; padding: 22px 24px; }
+.market-card h3 { margin: 0 0 16px; font-family: Georgia, serif; }
+.market-card div { display: flex; justify-content: space-between; border-top: 1px solid #3b3933; padding: 12px 0; font-size: 10px; }
+.market-card b { font-size: 11px; }
+.market-card em { color: #79c995; font-style: normal; margin-left: 5px; }
+
+footer { min-height: 110px; background: var(--ink); color: white; display: flex; align-items: center; max-width: none; padding: 0 calc((100% - 1132px)/2); }
+footer .brand { color: white; }
+footer p { margin: auto; color: #aaa79f; font-size: 12px; }
+footer time { color: #aaa79f; font-size: 11px; }
+
+@media (max-width: 800px) {
+  .header { height: 68px; }
+  .header-inner { padding: 0 16px; }
+  .menu-button { display: grid; place-items: center; width: 38px; height: 38px; margin-right: 10px; }
+  .brand { font-size: 20px; }
+  .nav { display: none; position: absolute; top: 68px; left: 0; right: 0; margin: 0; background: white; border-bottom: 1px solid var(--line); padding: 10px 16px 18px; gap: 0; flex-direction: column; }
+  .nav.open { display: flex; }
+  .nav a { height: 44px; }
+  .nav a.active::after { display: none; }
+  .header-actions { gap: 8px; }
+  .search { width: 38px; height: 38px; }
+  .breaking-inner { padding: 0 16px; }
+  .breaking-inner p { max-width: 240px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hero-section, .content-grid { grid-template-columns: 1fr; margin-top: 16px; padding: 0 16px; }
+  .lead-story { height: 410px; }
+  .lead-overlay { left: 24px; bottom: 28px; width: calc(100% - 48px); }
+  .lead-overlay h1 { font-size: 34px; }
+  .weather-card { min-height: 350px; }
+  .content-grid { margin-top: 38px; }
+  .news-grid { grid-template-columns: 1fr; }
+  .news-image { height: 250px; }
+  footer { padding: 25px 16px; }
+  footer p { margin: auto 20px; }
+}
+
+@media (max-width: 480px) {
+  .language { display: none; }
+  .lead-story { height: 380px; }
+  .lead-overlay h1 { font-size: 29px; }
+  .weather-card { padding: 26px 22px 20px; }
+  .news-image { height: 210px; }
+  .breaking-inner time { display: none; }
+}
